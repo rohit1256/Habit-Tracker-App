@@ -14,50 +14,60 @@ export interface TToastCardProps {
 }
 
 export const ToastCard: React.FC<TToastCardProps> = ({ type, title, message, onPress }) => {
-  let bgColor = colors.card;
-  let icon = <Info color={colors.primary} size={20} />;
+  let accentColor = '#2563EB'; // Info Blue
+  let icon = <Info color="#2563EB" size={24} />;
 
   if (type === 'success') {
-    bgColor = colors.success;
-    icon = <CheckCircle2 color={colors.white} size={20} />;
+    accentColor = '#15803D'; // Success Green
+    icon = <CheckCircle2 color="#15803D" size={24} />;
   } else if (type === 'error') {
-    bgColor = colors.danger;
-    icon = <AlertCircle color={colors.white} size={20} />;
+    accentColor = '#DC2626'; // Error Red
+    icon = <AlertCircle color="#DC2626" size={24} />;
   }
 
-  const isColored = type === 'success' || type === 'error';
-
   return (
-    <View style={[styles.toastCard, { backgroundColor: bgColor }]}>
-      <View style={styles.iconWrapper}>{icon}</View>
-      <View style={styles.textContainer}>
-        {!!title && (
-          <CustomText
-            variant="bold"
-            color={isColored ? colors.white : colors.text}
-            style={styles.messageText}
+    <View style={styles.toastCard}>
+      {/* Left accent border bar */}
+      <View style={[styles.accentBar, { backgroundColor: accentColor }]} />
+
+      <View style={styles.contentRow}>
+        {/* Left type icon */}
+        <View style={styles.iconWrapper}>{icon}</View>
+
+        {/* Text Area */}
+        <View style={styles.textContainer}>
+          {!!title && (
+            <CustomText
+              variant="bold"
+              color={colors.text}
+              style={styles.titleText}
+            >
+              {title}
+            </CustomText>
+          )}
+          {!!message && (
+            <CustomText
+              variant="body"
+              color={colors.textSecondary}
+              style={styles.messageText}
+            >
+              {message}
+            </CustomText>
+          )}
+        </View>
+
+        {/* Dismiss / Close Icon */}
+        {onPress && (
+          <TouchableOpacity
+            activeOpacity={0.7}
+            onPress={onPress}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+            style={styles.closeBtn}
           >
-            {title}
-          </CustomText>
-        )}
-        {!!message && (
-          <CustomText
-            variant="caption"
-            color={isColored ? colors.white : colors.textSecondary}
-          >
-            {message}
-          </CustomText>
+            <X color="#9CA3AF" size={18} />
+          </TouchableOpacity>
         )}
       </View>
-      {onPress && (
-        <TouchableOpacity
-          onPress={onPress}
-          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-          style={styles.closeBtn}
-        >
-          <X color={isColored ? colors.white : colors.textSecondary} size={18} />
-        </TouchableOpacity>
-      )}
     </View>
   );
 };
