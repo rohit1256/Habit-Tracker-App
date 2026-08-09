@@ -1,20 +1,15 @@
 import { TCompletionLog, TDayStatus, TFrequency, THabit, THabitStatistics, TWeekDays } from '../types/habit';
 import { formatDateToYYYYMMDD, getWeekDayFromDate, parseYYYYMMDD, subtractDays } from './dateUtils';
 
-
-// Check if a specific date is a scheduled day for the given habit
 export const isHabitScheduledOnDate = (habit: THabit, dateStr: string): boolean => {
-  // Date must be on or after start date
   if (dateStr < habit.startDate) {
     return false;
   }
 
-  // Daily habit is scheduled every day on or after start date
   if (habit.frequency === TFrequency.DAILY) {
     return true;
   }
 
-  // Weekly habit is scheduled only on selected weekdays
   if (habit.frequency === TFrequency.WEEKLY) {
     const date = parseYYYYMMDD(dateStr);
     const dayOfWeek = getWeekDayFromDate(date);
@@ -24,7 +19,6 @@ export const isHabitScheduledOnDate = (habit: THabit, dateStr: string): boolean 
   return false;
 };
 
-// Check if a habit was completed on a specific date (count >= timesPerDay)
 export const isHabitCompletedOnDate = (
   habit: THabit,
   completionLogs: TCompletionLog[],
@@ -37,8 +31,6 @@ export const isHabitCompletedOnDate = (
   return !!log && log.count >= targetCount;
 };
 
-// Calculate Current Streak
-// Number of consecutive scheduled days completed, ending today (or yesterday if today is scheduled but not yet marked).
 export const calculateCurrentStreak = (
   habit: THabit,
   completionLogs: TCompletionLog[],
@@ -51,7 +43,6 @@ export const calculateCurrentStreak = (
   let currentStreak = 0;
   let currentDate = todayStr;
 
-  // Check if today is scheduled
   const isTodayScheduled = isHabitScheduledOnDate(habit, todayStr);
   const isTodayCompleted = isHabitCompletedOnDate(habit, completionLogs, todayStr);
 
@@ -59,36 +50,29 @@ export const calculateCurrentStreak = (
     if (isTodayCompleted) {
       currentStreak++;
       currentDate = subtractDays(todayStr, 1);
-    } 
-    else { // Today is scheduled but not yet marked -> streak is counted up to yesterday
+    } else {
       currentDate = subtractDays(todayStr, 1);
     }
-  } 
-  else { // Today is not a scheduled day -> start looking backwards from yesterday
+  } else {
     currentDate = subtractDays(todayStr, 1);
   }
 
-  // Loop backwards through calendar days
   while (currentDate >= habit.startDate) {
     const isScheduled = isHabitScheduledOnDate(habit, currentDate);
     if (isScheduled) {
       const isCompleted = isHabitCompletedOnDate(habit, completionLogs, currentDate);
       if (isCompleted) {
         currentStreak++;
-      } 
-      else { // streak break
+      } else {
         break;
       }
     }
-    // If not scheduled, skip this date without breaking the streak!
     currentDate = subtractDays(currentDate, 1);
   }
 
   return currentStreak;
 };
 
-// Calculate Longest Streak
-// Longest run of consecutive scheduled completed days since the start date.
 export const calculateLongestStreak = (
   habit: THabit,
   completionLogs: TCompletionLog[],
@@ -101,7 +85,6 @@ export const calculateLongestStreak = (
   let longest = 0;
   let tempStreak = 0;
 
-  // Walk forward from startDate up to today
   let currentDate = habit.startDate;
   while (currentDate <= todayStr) {
     const isScheduled = isHabitScheduledOnDate(habit, currentDate);
@@ -112,8 +95,7 @@ export const calculateLongestStreak = (
         if (tempStreak > longest) {
           longest = tempStreak;
         }
-      } 
-      else if(currentDate !== todayStr) { // If it's today and not completed yet, don't break the longest streak already achieved
+      } else if (currentDate !== todayStr) {
         tempStreak = 0;
       }
     }
@@ -123,7 +105,6 @@ export const calculateLongestStreak = (
   return longest;
 };
 
-// Calculate 30-Day Completion Rate
 export const calculate30DayCompletionRate = (
   habit: THabit,
   completionLogs: TCompletionLog[],
@@ -155,7 +136,6 @@ export const calculate30DayCompletionRate = (
   return Math.round((completedScheduledDays / totalScheduledDays) * 100);
 };
 
-// Get Last 7 Days History
 export const getLast7DaysStatus = (
   habit: THabit,
   completionLogs: TCompletionLog[],
@@ -209,7 +189,6 @@ export const calculateHabitStatistics = (
   };
 };
 
-// Internal helper to add days to YYYY-MM-DD
 function addDaysToDateStr(dateStr: string, days: number): string {
   const date = parseYYYYMMDD(dateStr);
   date.setDate(date.getDate() + days);

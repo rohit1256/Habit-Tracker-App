@@ -35,19 +35,16 @@ export const HabitListScreen: React.FC<TProps> = ({ navigation }) => {
   const todayStr = formatDateToYYYYMMDD();
   const todayWeekday = getWeekDayFromDate(new Date());
 
-  // Filtered habits logic
+  // Filter habits based on active filter
   const filteredHabits = useMemo(() => {
     return habits.filter(habit => {
       if (activeFilter === THabitFilter.TODAY) {
-        // Today filter: Show only habits scheduled for current day
         return isHabitScheduledOnDate(habit, todayStr);
       }
       if (activeFilter === THabitFilter.THIS_WEEK) {
-        // This Week filter: Show habits scheduled at least once in current week
         if (habit.frequency === TFrequency.DAILY) return true;
         return habit.selectedWeekdays.length > 0;
       }
-      // All filter: show every habit
       return true;
     });
   }, [habits, activeFilter, todayStr]);
@@ -70,7 +67,8 @@ export const HabitListScreen: React.FC<TProps> = ({ navigation }) => {
 
   return (
     <ScreenWrapper customHeader={<CustomBusinessHeader />}>
-      {/* Action Bar: Filter Chips */}
+
+      {/* Filter Chips */}
       <View style={styles.actionBar}>
         <ScrollView
           horizontal
@@ -95,7 +93,6 @@ export const HabitListScreen: React.FC<TProps> = ({ navigation }) => {
         </ScrollView>
       </View>
 
-      {/* Habit List */}
       <FlatList
         data={filteredHabits}
         keyExtractor={item => item.id}
@@ -134,7 +131,6 @@ export const HabitListScreen: React.FC<TProps> = ({ navigation }) => {
         <Icon name="add" color={colors.white} size={28} />
       </TouchableOpacity>
 
-      {/* Confirmation Popup for Habit Deletion */}
       <ConfirmationPopup
         visible={!!deletingHabitId}
         title="Remove Habit"

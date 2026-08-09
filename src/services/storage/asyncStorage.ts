@@ -5,8 +5,6 @@ import { TActiveSession, TUser } from '../../types/user';
 const USERS_STORAGE_KEY = '@habit_tracker_users';
 const SESSION_STORAGE_KEY = '@habit_tracker_active_session';
 
-
-//Get list of all registered users
 export const getUsersList = async (): Promise<TUser[]> => {
   try {
     const jsonValue = await AsyncStorage.getItem(USERS_STORAGE_KEY);
@@ -17,8 +15,6 @@ export const getUsersList = async (): Promise<TUser[]> => {
   }
 };
 
-
-//Save or Update a user record in the users list
 export const saveUser = async (user: TUser): Promise<void> => {
   try {
     const users = await getUsersList();
@@ -37,8 +33,6 @@ export const saveUser = async (user: TUser): Promise<void> => {
   }
 };
 
-
-//Find a user by matching email and password credentials
 export const findUserByCredentials = async (
   email: string,
   password: string
@@ -49,15 +43,11 @@ export const findUserByCredentials = async (
   return foundUser || null;
 };
 
-
-//Find user by userId
 export const findUserById = async (userId: string): Promise<TUser | null> => {
   const users = await getUsersList();
   return users.find(u => u.userId === userId) || null;
 };
 
-
-//Get active session
 export const getActiveSession = async (): Promise<TActiveSession | null> => {
   try {
     const jsonValue = await AsyncStorage.getItem(SESSION_STORAGE_KEY);
@@ -68,11 +58,9 @@ export const getActiveSession = async (): Promise<TActiveSession | null> => {
   }
 };
 
-
-//Set active session
 export const setActiveSession = async (userId: string | null): Promise<void> => {
   try {
-    if (userId === null) { // logout
+    if (userId === null) {
       await AsyncStorage.removeItem(SESSION_STORAGE_KEY);
     } else {
       const session: TActiveSession = {
@@ -87,8 +75,6 @@ export const setActiveSession = async (userId: string | null): Promise<void> => 
   }
 };
 
-
-//Update habits for a specific user
 export const updateActiveUserHabits = async (
   userId: string,
   habits: THabit[]
@@ -100,8 +86,6 @@ export const updateActiveUserHabits = async (
   }
 };
 
-
-//Update completion logs for a specific user
 export const updateActiveUserLogs = async (
   userId: string,
   completionLogs: TCompletionLog[]

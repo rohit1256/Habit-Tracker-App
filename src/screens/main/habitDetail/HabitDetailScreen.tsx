@@ -1,19 +1,21 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { View, ScrollView, TouchableOpacity } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { TRootStackParamList } from '../../../types/navigation';
-import { TDayStatus, TFrequency } from '../../../types/habit';
+import { TFrequency } from '../../../types/habit';
 import { useHabits } from '../../../contexts/HabitContext';
 import { showInfoToast } from '../../../utility/toastHelpers';
 import { calculateHabitStatistics } from '../../../utility/streak';
 import { formatDateToYYYYMMDD } from '../../../utility/dateUtils';
 import { colors } from '../../../constants/colors';
-import { CustomText } from '../../../components/customText/CustomText';
-import { ConfirmationPopup } from '../../../components/popup/ConfirmationPopup';
-import { EmptyState } from '../../../components/emptyState/EmptyState';
+import { CustomText } from '../../../components/customText';
+import { EmptyState } from '../../../components/emptyState';
+import { ConfirmationPopup } from '../../../components/popup';
 import { ScreenWrapper } from '../../../components/screenWrapper';
 import { Routes } from '../../../constants/routes';
 import Icon from 'react-native-vector-icons/Ionicons';
+import { StatBox } from './StatBox';
+import { DayStatusItem } from './DayStatusItem';
 import styles from './styles';
 
 type TProps = NativeStackScreenProps<TRootStackParamList, Routes.HABIT_DETAILS>;
@@ -27,7 +29,6 @@ export const HabitDetailScreen: React.FC<TProps> = ({ navigation, route }) => {
   const habit = getHabitById(habitId);
   const todayStr = formatDateToYYYYMMDD();
 
-  // Compute live statistics using pure streak functions
   const stats = useMemo(() => {
     if (!habit) return null;
     return calculateHabitStatistics(habit, completionLogs, todayStr);
@@ -87,11 +88,14 @@ export const HabitDetailScreen: React.FC<TProps> = ({ navigation, route }) => {
       rightIcon={headerRightAction}
     >
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        {/* Habit Information Card */}
+
+        {/* Habit Summary Card */}
         <View style={styles.infoCard}>
+
           <CustomText variant="h1" color={colors.primary} style={styles.habitName}>
             {habit.name}
           </CustomText>
+
           {habit.description ? (
             <CustomText variant="body" color={colors.textSecondary} style={styles.descText}>
               {habit.description}
@@ -120,36 +124,29 @@ export const HabitDetailScreen: React.FC<TProps> = ({ navigation, route }) => {
           )}
         </View>
 
-        {/* Computed Statistics Cards */}
+        {/* Current & Longest Streak */}
         <CustomText variant="h3" style={styles.sectionTitle}>
           Overview
         </CustomText>
 
         <View style={styles.statsGrid}>
-          {/* Current Streak */}
-          <View style={[styles.statBox, { backgroundColor: colors.warningLight }]}>
-            <Icon name="flame" color={colors.warning} size={28} />
-            <CustomText variant="h1" color={colors.warning} style={styles.statVal}>
-              {stats.currentStreak}
-            </CustomText>
-            <CustomText variant="bold" color={colors.textSecondary} style={styles.statLbl}>
-              Current Streak
-            </CustomText>
-          </View>
-
-          {/* Longest Streak */}
-          <View style={[styles.statBox, { backgroundColor: colors.primaryLight }]}>
-            <Icon name="trophy-outline" color={colors.primary} size={28} />
-            <CustomText variant="h1" color={colors.primary} style={styles.statVal}>
-              {stats.longestStreak}
-            </CustomText>
-            <CustomText variant="bold" color={colors.textSecondary} style={styles.statLbl}>
-              Longest Streak
-            </CustomText>
-          </View>
+          <StatBox
+            iconName="flame"
+            value={stats.currentStreak}
+            label="Current Streak"
+            backgroundColor={colors.warningLight}
+            color={colors.warning}
+          />
+          <StatBox
+            iconName="trophy-outline"
+            value={stats.longestStreak}
+            label="Longest Streak"
+            backgroundColor={colors.primaryLight}
+            color={colors.primary}
+          />
         </View>
 
-        {/* 30-Day Completion Rate */}
+        {/* 30 Day Completion Rate */}
         <View style={[styles.statFullBox, { backgroundColor: colors.secondaryLight }]}>
           <View style={styles.rateHeader}>
             <Icon name="analytics-outline" color={colors.secondary} size={24} />
@@ -162,45 +159,20 @@ export const HabitDetailScreen: React.FC<TProps> = ({ navigation, route }) => {
           </CustomText>
         </View>
 
-        {/* Last 7 Days Activity Strip */}
+        {/* 7-Day History Overview */}
         <CustomText variant="h3" style={styles.sectionTitle}>
           Last 7 Days
         </CustomText>
 
         <View style={styles.stripCard}>
           <View style={styles.daysRow}>
-            {stats.last7Days.map((dayItem, idx) => {
-              let icon = <Icon name="checkmark-circle-outline" color={colors.secondary} size={24} />;
-              let statusText = 'Done';
-              let statusColor = colors.secondary;
-
-              if (dayItem.status === TDayStatus.MISSED) {
-                icon = <Icon name="close-circle-outline" color={colors.danger} size={24} />;
-                statusText = 'Missed';
-                statusColor = colors.danger;
-              } else if (dayItem.status === TDayStatus.NOT_SCHEDULED) {
-                icon = <Icon name="remove-circle-outline" color={colors.textMuted} size={24} />;
-                statusText = 'Off';
-                statusColor = colors.textMuted;
-              }
-
-              return (
-                <View key={idx} style={styles.dayCol}>
-                  <CustomText variant="caption" color={colors.textSecondary} style={styles.dayName}>
-                    {dayItem.dayName}
-                  </CustomText>
-                  <View style={styles.dayIconWrapper}>{icon}</View>
-                  <CustomText variant="caption" color={statusColor} style={styles.statusLabel}>
-                    {statusText}
-                  </CustomText>
-                </View>
-              );
-            })}
+            {stats.last7Days.map((dayItem, idx) => (
+              <DayStatusItem key={idx} dayItem={dayItem} />
+            ))}
           </View>
         </View>
       </ScrollView>
 
-      {/* Delete Confirmation Popup */}
       <ConfirmationPopup
         visible={showDeleteModal}
         title="Remove Habit"

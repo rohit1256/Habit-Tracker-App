@@ -13,7 +13,7 @@ export default StyleSheet.create({
   scrollContent: {
     paddingHorizontal: spacing.xl,
     paddingTop: spacing.lg,
-    paddingBottom: 100, // extra padding so content isn't obscured by floating button
+    paddingBottom: 100,
   },
   card: {
     backgroundColor: colors.card,

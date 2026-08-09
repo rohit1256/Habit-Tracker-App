@@ -142,8 +142,7 @@ export const CreateEditHabitScreen: React.FC<TProps> = ({ navigation, route }) =
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
         >
-          <View style={{}}>
-            {/* Habit Name */}
+          <View>
             <CustomTextInput
               label="Habit Name"
               placeholder="e.g. Morning Workout & Yoga"
@@ -154,7 +153,6 @@ export const CreateEditHabitScreen: React.FC<TProps> = ({ navigation, route }) =
               leftIcon={<Icon name="bookmark-outline" color={colors.textMuted} size={20} />}
             />
 
-            {/* Description */}
             <CustomTextInput
               label="Description (Optional)"
               placeholder="e.g. Build consistency and start the day with high energy"
@@ -166,7 +164,7 @@ export const CreateEditHabitScreen: React.FC<TProps> = ({ navigation, route }) =
               leftIcon={<Icon name="document-text-outline" color={colors.textMuted} size={20} />}
             />
 
-            {/* Frequency Select (Daily / Weekly) */}
+            {/* Frequency Select */}
             <View style={styles.fieldSection}>
               <CustomText variant="bold" style={styles.sectionLabel}>
                 Frequency
@@ -192,7 +190,7 @@ export const CreateEditHabitScreen: React.FC<TProps> = ({ navigation, route }) =
               )}
             </View>
 
-            {/* Weekday Multi-Select (shown only when Frequency is Weekly) */}
+            {/* Weekday Multi-Select */}
             {frequency === TFrequency.WEEKLY && (
               <WeekdayPicker
                 selectedWeekdays={selectedWeekdays}
@@ -201,7 +199,6 @@ export const CreateEditHabitScreen: React.FC<TProps> = ({ navigation, route }) =
               />
             )}
 
-            {/* Start Date Field */}
             <DateField
               label="Start Date"
               value={startDate}
@@ -218,7 +215,6 @@ export const CreateEditHabitScreen: React.FC<TProps> = ({ navigation, route }) =
               minimumDate={todayStartOfDay}
             />
 
-            {/* Target Times Per Day */}
             <CustomTextInput
               label="Times Per Day"
               placeholder="Default: 1 (Max 10)"
@@ -232,7 +228,7 @@ export const CreateEditHabitScreen: React.FC<TProps> = ({ navigation, route }) =
           </View>
         </ScrollView>
 
-        {/* Floating Bottom Button Bar */}
+        {/* Save Button */}
         <View style={styles.bottomBar}>
           <CustomButton
             title={isEditMode ? 'Update Habit' : 'Save Habit'}

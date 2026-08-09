@@ -18,7 +18,7 @@ export default StyleSheet.create({
   },
   listContent: {
     paddingHorizontal: spacing.lg,
-    paddingBottom: 88, // extra padding so FAB doesn't cover last item
+    paddingBottom: 88,
   },
   fab: {
     position: 'absolute',

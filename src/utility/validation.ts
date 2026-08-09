@@ -8,7 +8,6 @@ export interface TValidationResult {
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Validate Registration Form
 export const validateRegistrationForm = (values: {
   name: string;
   email: string;
@@ -18,21 +17,18 @@ export const validateRegistrationForm = (values: {
 }): TValidationResult => {
   const errors: Record<string, string> = {};
 
-  // Name: Required, Max 30 chars
   if (!values.name.trim()) {
     errors.name = 'Full name is required';
   } else if (values.name.trim().length > 30) {
     errors.name = 'Name must not exceed 30 characters';
   }
 
-  // Email: Required, Valid format
   if (!values.email.trim()) {
     errors.email = 'Email address is required';
   } else if (!EMAIL_REGEX.test(values.email.trim())) {
     errors.email = 'Please enter a valid email address';
   }
 
-  // Phone: Required, accepts only numbers, max 10 digits
   const phoneDigits = values.phone.trim();
   if (!phoneDigits) {
     errors.phone = 'Phone number is required';
@@ -42,7 +38,6 @@ export const validateRegistrationForm = (values: {
     errors.phone = 'Phone number must be exactly 10 digits';
   }
 
-  // Password: Required, Strong password (digits, special char, small & capital letters, 8-16 chars)
   const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#^()_-])[A-Za-z\d@$!%*?&#^()_-]{8,16}$/;
   if (!values.password) {
     errors.password = 'Password is required';
@@ -50,7 +45,6 @@ export const validateRegistrationForm = (values: {
     errors.password = 'Password must be 8-16 characters with uppercase, lowercase, digit & special char';
   }
 
-  // Confirm Password: Required, must match password
   if (!values.confirmPassword) {
     errors.confirmPassword = 'Please confirm your password';
   } else if (values.confirmPassword !== values.password) {
@@ -63,7 +57,6 @@ export const validateRegistrationForm = (values: {
   };
 };
 
-// Validate Login Form
 export const validateLoginForm = (values: {
   email: string;
   password: string;
@@ -86,7 +79,6 @@ export const validateLoginForm = (values: {
   };
 };
 
-// Validate Habit Creation / Editing Form
 export const validateHabitForm = (values: {
   name: string;
   description?: string;
@@ -98,24 +90,20 @@ export const validateHabitForm = (values: {
   const errors: Record<string, string> = {};
   const todayStr = formatDateToYYYYMMDD();
 
-  // Habit Name: Required, Max 30 chars
   if (!values.name.trim()) {
     errors.name = 'Habit name is required';
   } else if (values.name.trim().length > 30) {
     errors.name = 'Habit name must not exceed 30 characters';
   }
 
-  // Frequency: Required
   if (!values.frequency) {
     errors.frequency = 'Frequency selection is required';
   }
 
-  // Weekly Frequency: At least 1 weekday required
   if (values.frequency === TFrequency.WEEKLY && values.selectedWeekdays.length === 0) {
     errors.selectedWeekdays = 'Select at least one weekday for weekly frequency';
   }
 
-  // Start Date: Required, valid date format, cannot be future date
   if (!values.startDate || !values.startDate.trim()) {
     errors.startDate = 'Start date is required';
   } else {
@@ -127,7 +115,6 @@ export const validateHabitForm = (values: {
     }
   }
 
-  // Times Per Day: Optional, positive integer between 1 and 10
   if (values.timesPerDay !== undefined && values.timesPerDay !== '') {
     const num = Number(values.timesPerDay);
     if (!Number.isInteger(num) || num < 1 || num > 10) {

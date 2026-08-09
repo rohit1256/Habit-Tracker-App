@@ -92,6 +92,12 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        release {
+            storeFile file('habit_tracker_release.keystore')
+            storePassword 'Habit-Tracker@123'
+            keyAlias 'habit_tracker_alias'
+            keyPassword 'Habit-Tracker@123'
+        }
     }
     buildTypes {
         debug {

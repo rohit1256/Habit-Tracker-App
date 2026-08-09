@@ -82,7 +82,6 @@ export const RegistrationScreen: React.FC<TProps> = ({ navigation }) => {
           keyboardShouldPersistTaps="handled"
         >
           <View style={styles.formCard}>
-            {/* Logo Image */}
             <View style={styles.logoContainer}>
               <Image
                 source={require('../../../assets/Logo.png')}
@@ -91,7 +90,6 @@ export const RegistrationScreen: React.FC<TProps> = ({ navigation }) => {
               />
             </View>
 
-            {/* Header Text */}
             <View style={styles.headerArea}>
               <CustomText variant="h1" color={colors.text} style={styles.title}>
                 Create Account
@@ -101,7 +99,6 @@ export const RegistrationScreen: React.FC<TProps> = ({ navigation }) => {
               </CustomText>
             </View>
 
-            {/* Name Field */}
             <CustomTextInput
               label="Full Name"
               placeholder="John Doe"
@@ -111,7 +108,6 @@ export const RegistrationScreen: React.FC<TProps> = ({ navigation }) => {
               leftIcon={<Icon name="person-outline" color={colors.textMuted} size={20} />}
             />
 
-            {/* Email Field */}
             <CustomTextInput
               label="Email Address"
               placeholder="user@example.com"
@@ -123,7 +119,6 @@ export const RegistrationScreen: React.FC<TProps> = ({ navigation }) => {
               leftIcon={<Icon name="mail-outline" color={colors.textMuted} size={20} />}
             />
 
-            {/* Phone Field */}
             <CustomTextInput
               label="Phone Number"
               placeholder="9876543210"
@@ -135,7 +130,6 @@ export const RegistrationScreen: React.FC<TProps> = ({ navigation }) => {
               leftIcon={<Icon name="call-outline" color={colors.textMuted} size={20} />}
             />
 
-            {/* Password Field */}
             <CustomTextInput
               label="Password"
               placeholder="••••••••"
@@ -154,7 +148,6 @@ export const RegistrationScreen: React.FC<TProps> = ({ navigation }) => {
               onRightIconPress={() => setShowPassword(!showPassword)}
             />
 
-            {/* Confirm Password Field */}
             <CustomTextInput
               label="Confirm Password"
               placeholder="••••••••"
@@ -195,7 +188,6 @@ export const RegistrationScreen: React.FC<TProps> = ({ navigation }) => {
             </View>
           </View>
 
-          {/* App Version Tag */}
           <CustomText variant="caption" color={colors.textMuted} style={styles.versionText}>
             APP VERSION 1.0.0
           </CustomText>

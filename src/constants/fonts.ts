@@ -1,5 +1,5 @@
 export const fontFamily = {
-  // BeVietnamPro font family matching webanix_hrms_app & native-architecture
+  // BeVietnamPro font family
   RalewayExtraLight: 'BeVietnamPro-ExtraLight',
   RalewayLight: 'BeVietnamPro-Light',
   RalewayRegular: 'BeVietnamPro-Regular',

@@ -65,7 +65,6 @@ export const LoginScreen: React.FC<TProps> = ({ navigation }) => {
           keyboardShouldPersistTaps="handled"
         >
           <View style={styles.formCard}>
-            {/* Logo Image */}
             <View style={styles.logoContainer}>
               <Image
                 source={require('../../../assets/Logo.png')}
@@ -74,7 +73,6 @@ export const LoginScreen: React.FC<TProps> = ({ navigation }) => {
               />
             </View>
 
-            {/* Header Text */}
             <View style={styles.headerArea}>
               <CustomText variant="h1" color={colors.text} style={styles.title}>
                 Welcome Back!
@@ -84,7 +82,6 @@ export const LoginScreen: React.FC<TProps> = ({ navigation }) => {
               </CustomText>
             </View>
 
-            {/* Email Field */}
             <CustomTextInput
               label="Email Address"
               placeholder="user@example.com"
@@ -96,7 +93,6 @@ export const LoginScreen: React.FC<TProps> = ({ navigation }) => {
               leftIcon={<Icon name="mail-outline" color={colors.textMuted} size={20} />}
             />
 
-            {/* Password Field */}
             <CustomTextInput
               label="Password"
               placeholder="••••••••"
@@ -115,7 +111,6 @@ export const LoginScreen: React.FC<TProps> = ({ navigation }) => {
               onRightIconPress={() => setShowPassword(!showPassword)}
             />
 
-            {/* Submit Button */}
             <CustomButton
               title="Sign In"
               onPress={handleLogin}
@@ -123,7 +118,6 @@ export const LoginScreen: React.FC<TProps> = ({ navigation }) => {
               style={styles.submitBtn}
             />
 
-            {/* Register Footer inside/below Card */}
             <View style={styles.footerRow}>
               <CustomText variant="body" color={colors.textSecondary}>
                 Don't have an account?{' '}
@@ -139,7 +133,6 @@ export const LoginScreen: React.FC<TProps> = ({ navigation }) => {
             </View>
           </View>
 
-          {/* App Version Tag */}
           <CustomText variant="caption" color={colors.textMuted} style={styles.versionText}>
             APP VERSION 1.0.0
           </CustomText>

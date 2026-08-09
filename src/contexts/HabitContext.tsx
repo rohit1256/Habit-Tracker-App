@@ -122,7 +122,7 @@ export const HabitProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (existingLogIndex >= 0) {
       const currentLog = completionLogs[existingLogIndex];
       if (currentLog.count >= targetCount) {
-        // Toggle OFF (un-mark for current day)
+        // un-mark for current day
         updatedLogs = completionLogs.filter((_, idx) => idx !== existingLogIndex);
       } else {
         // Increment completion count
