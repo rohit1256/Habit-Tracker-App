@@ -3,7 +3,7 @@ import { View, FlatList, TouchableOpacity, ScrollView } from 'react-native';
 import { ScreenWrapper, CustomBusinessHeader } from '../../../components/screenWrapper';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { TRootStackParamList } from '../../../types/navigation';
-import { THabitFilter, TFrequency } from '../../../types/habit';
+import { THabitFilter, TFrequency, THabit } from '../../../types/habit';
 import { useHabits } from '../../../contexts/HabitContext';
 import { showSuccessToast, showInfoToast } from '../../../utility/toastHelpers';
 import { calculateCurrentStreak, isHabitScheduledOnDate } from '../../../utility/streak';
@@ -49,9 +49,15 @@ export const HabitListScreen: React.FC<TProps> = ({ navigation }) => {
     });
   }, [habits, activeFilter, todayStr]);
 
-  const handleToggleDone = async (habitId: string) => {
-    const wasCompleted = isCompletedOnDate(habitId, todayStr);
-    await toggleMarkAsDone(habitId, todayStr);
+  const handleToggleDone = async (habit: THabit) => {
+    const isScheduledToday = isHabitScheduledOnDate(habit, todayStr);
+    if (!isScheduledToday) {
+      showInfoToast('This habit is not scheduled for today');
+      return;
+    }
+
+    const wasCompleted = isCompletedOnDate(habit.id, todayStr);
+    await toggleMarkAsDone(habit.id, todayStr);
     if (!wasCompleted) {
       showSuccessToast('Habit marked as done!');
     }
@@ -108,7 +114,7 @@ export const HabitListScreen: React.FC<TProps> = ({ navigation }) => {
               currentStreak={streak}
               completedCount={count}
               isCompletedToday={isDone}
-              onToggleMarkAsDone={() => handleToggleDone(item.id)}
+              onToggleMarkAsDone={() => handleToggleDone(item)}
               onShow={() =>
                 navigation.navigate(Routes.HABIT_DETAILS, { habitId: item.id })
               }

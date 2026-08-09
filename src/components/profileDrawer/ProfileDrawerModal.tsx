@@ -95,7 +95,7 @@ export const ProfileDrawerModal: React.FC<TProfileDrawerModalProps> = ({
                 ]}
               >
                 {/* Drawer Header */}
-                <CustomScreenHeader onLeftPress={closeModal} title="Profile & Settings" />
+                <CustomScreenHeader onLeftPress={closeModal} title="Profile" />
 
                 {/* Profile Avatar & Initials */}
                 <View style={styles.avatarSection}>

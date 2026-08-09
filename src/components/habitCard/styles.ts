@@ -13,18 +13,9 @@ export default StyleSheet.create({
     position: 'relative',
     overflow: 'hidden',
   },
-  accentLeftBar: {
-    position: 'absolute',
-    left: 0,
-    top: 0,
-    bottom: 0,
-    width: 4,
-    backgroundColor: colors.primary,
-    borderTopLeftRadius: borderRadius.md,
-    borderBottomLeftRadius: borderRadius.md,
-  },
-  accentLeftBarDone: {
-    backgroundColor: colors.success,
+  cardContainerDone: {
+    borderColor: colors.success,
+    backgroundColor: '#FAFDFB',
   },
   topRow: {
     flexDirection: 'row',
@@ -56,6 +47,16 @@ export default StyleSheet.create({
   freqBadgeText: {
     fontSize: 11,
   },
+  headerPressable: {
+    width: '100%',
+  },
+  rightHeaderGroup: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  chevronIcon: {
+    marginLeft: spacing.xs,
+  },
   streakBadge: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -72,9 +73,12 @@ export default StyleSheet.create({
   },
   descText: {
     marginTop: spacing.xs,
-    marginBottom: spacing.sm,
+    marginBottom: spacing.xs,
     fontSize: 13,
     lineHeight: 18,
+  },
+  expandedContent: {
+    marginTop: spacing.xs,
   },
   progressSection: {
     marginVertical: spacing.sm,

@@ -19,7 +19,7 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: spacing.sm,
     paddingVertical: spacing.md,
     backgroundColor: colors.card,
     // borderBottomWidth: 0.7,
@@ -44,6 +44,7 @@ export default StyleSheet.create({
     fontSize: 18,
     lineHeight: 24,
     fontFamily: fontFamily.RalewayBold,
+    fontWeight: '700'
   },
   actionBtn: {
     padding: spacing.xs,

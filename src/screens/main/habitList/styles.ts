@@ -10,7 +10,7 @@ export default StyleSheet.create({
   actionBar: {
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.md,
-    paddingBottom: spacing.sm,
+    paddingBottom: spacing.md + 4,
   },
   filterRow: {
     flexDirection: 'row',
@@ -22,7 +22,7 @@ export default StyleSheet.create({
   },
   fab: {
     position: 'absolute',
-    bottom: spacing.xl,
+    bottom: spacing.xxl + 4,
     right: spacing.xl,
     width: 56,
     height: 56,

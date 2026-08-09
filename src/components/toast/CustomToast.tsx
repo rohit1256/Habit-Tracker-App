@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, TouchableOpacity } from 'react-native';
-import { ToastConfigParams } from 'react-native-toast-message';
+import Toast, { ToastConfigParams } from 'react-native-toast-message';
 import { colors } from '../../constants/colors';
 import { CustomText } from '../customText';
 import Icon from 'react-native-vector-icons/Ionicons';
@@ -32,9 +32,16 @@ export const ToastCard: React.FC<TToastCardProps> = ({
     icon = <Icon name="alert-circle-outline" color={colors.danger} size={24} />;
   }
 
+  const handleDismiss = () => {
+    if (onPress) {
+      onPress();
+    } else {
+      Toast.hide();
+    }
+  };
+
   return (
     <View style={styles.toastCard}>
-
       <View style={[styles.accentBar, { backgroundColor: accentColor }]} />
 
       <View style={styles.contentRow}>
@@ -61,17 +68,14 @@ export const ToastCard: React.FC<TToastCardProps> = ({
           )}
         </View>
 
-        {/* Dynamic Right Action / Dismiss Icon */}
-        {onPress && (
-          <TouchableOpacity
-            activeOpacity={0.7}
-            onPress={onPress}
-            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-            style={styles.closeBtn}
-          >
-            {rightIcon || <Icon name="close" color={colors.textMuted} size={18} />}
-          </TouchableOpacity>
-        )}
+        <TouchableOpacity
+          activeOpacity={0.7}
+          onPress={handleDismiss}
+          hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+          style={styles.closeBtn}
+        >
+          {rightIcon || <Icon name="close" color={colors.textMuted} size={18} />}
+        </TouchableOpacity>
       </View>
     </View>
   );

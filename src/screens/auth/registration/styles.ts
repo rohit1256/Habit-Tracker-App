@@ -19,7 +19,7 @@ export default StyleSheet.create({
   formCard: {
     backgroundColor: colors.card,
     borderRadius: borderRadius.lg,
-    paddingHorizontal: spacing.xl,
+    paddingHorizontal: spacing.sm,
     paddingTop: spacing.xxl,
     paddingBottom: spacing.xl,
   },
