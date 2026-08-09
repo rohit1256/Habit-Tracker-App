@@ -3,7 +3,7 @@ import { View, TouchableOpacity } from 'react-native';
 import { ToastConfigParams } from 'react-native-toast-message';
 import { colors } from '../../constants/colors';
 import { CustomText } from '../customText';
-import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react-native';
+import Icon from 'react-native-vector-icons/Ionicons';
 import styles from './styles';
 
 export interface TToastCardProps {
@@ -11,30 +11,35 @@ export interface TToastCardProps {
   title?: string;
   message?: string;
   onPress?: () => void;
+  rightIcon?: React.ReactNode;
 }
 
-export const ToastCard: React.FC<TToastCardProps> = ({ type, title, message, onPress }) => {
-  let accentColor = '#2563EB'; // Info Blue
-  let icon = <Info color="#2563EB" size={24} />;
+export const ToastCard: React.FC<TToastCardProps> = ({
+  type,
+  title,
+  message,
+  onPress,
+  rightIcon,
+}) => {
+  let accentColor = colors.primary;
+  let icon = <Icon name="information-circle-outline" color={colors.primary} size={24} />;
 
   if (type === 'success') {
-    accentColor = '#15803D'; // Success Green
-    icon = <CheckCircle2 color="#15803D" size={24} />;
+    accentColor = colors.successDark;
+    icon = <Icon name="checkmark-circle-outline" color={colors.successDark} size={24} />;
   } else if (type === 'error') {
-    accentColor = '#DC2626'; // Error Red
-    icon = <AlertCircle color="#DC2626" size={24} />;
+    accentColor = colors.danger;
+    icon = <Icon name="alert-circle-outline" color={colors.danger} size={24} />;
   }
 
   return (
     <View style={styles.toastCard}>
-      {/* Left accent border bar */}
+
       <View style={[styles.accentBar, { backgroundColor: accentColor }]} />
 
       <View style={styles.contentRow}>
-        {/* Left type icon */}
         <View style={styles.iconWrapper}>{icon}</View>
 
-        {/* Text Area */}
         <View style={styles.textContainer}>
           {!!title && (
             <CustomText
@@ -56,7 +61,7 @@ export const ToastCard: React.FC<TToastCardProps> = ({ type, title, message, onP
           )}
         </View>
 
-        {/* Dismiss / Close Icon */}
+        {/* Dynamic Right Action / Dismiss Icon */}
         {onPress && (
           <TouchableOpacity
             activeOpacity={0.7}
@@ -64,7 +69,7 @@ export const ToastCard: React.FC<TToastCardProps> = ({ type, title, message, onP
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
             style={styles.closeBtn}
           >
-            <X color="#9CA3AF" size={18} />
+            {rightIcon || <Icon name="close" color={colors.textMuted} size={18} />}
           </TouchableOpacity>
         )}
       </View>
@@ -73,14 +78,32 @@ export const ToastCard: React.FC<TToastCardProps> = ({ type, title, message, onP
 };
 
 export const toastConfig = {
-  success: ({ text1, text2, hide, onPress }: ToastConfigParams<any>) => (
-    <ToastCard type="success" title={text1} message={text2} onPress={onPress || hide} />
+  success: ({ text1, text2, hide, onPress, props }: ToastConfigParams<any>) => (
+    <ToastCard
+      type="success"
+      title={text1}
+      message={text2}
+      onPress={onPress || hide}
+      rightIcon={props?.rightIcon}
+    />
   ),
-  error: ({ text1, text2, hide, onPress }: ToastConfigParams<any>) => (
-    <ToastCard type="error" title={text1} message={text2} onPress={onPress || hide} />
+  error: ({ text1, text2, hide, onPress, props }: ToastConfigParams<any>) => (
+    <ToastCard
+      type="error"
+      title={text1}
+      message={text2}
+      onPress={onPress || hide}
+      rightIcon={props?.rightIcon}
+    />
   ),
-  info: ({ text1, text2, hide, onPress }: ToastConfigParams<any>) => (
-    <ToastCard type="info" title={text1} message={text2} onPress={onPress || hide} />
+  info: ({ text1, text2, hide, onPress, props }: ToastConfigParams<any>) => (
+    <ToastCard
+      type="info"
+      title={text1}
+      message={text2}
+      onPress={onPress || hide}
+      rightIcon={props?.rightIcon}
+    />
   ),
 };
 

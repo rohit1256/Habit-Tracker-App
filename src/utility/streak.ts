@@ -123,8 +123,7 @@ export const calculateLongestStreak = (
   return longest;
 };
 
-// Calculate 30-Day Completion Rate (%)
-// completed scheduled days ÷ total scheduled days within the last 30 days (on or after startDate up to today)
+// Calculate 30-Day Completion Rate
 export const calculate30DayCompletionRate = (
   habit: THabit,
   completionLogs: TCompletionLog[],
@@ -156,7 +155,7 @@ export const calculate30DayCompletionRate = (
   return Math.round((completedScheduledDays / totalScheduledDays) * 100);
 };
 
-// Get Last 7 Days Visual History (Status for each of the last 7 calendar days ending today)
+// Get Last 7 Days History
 export const getLast7DaysStatus = (
   habit: THabit,
   completionLogs: TCompletionLog[],
@@ -197,7 +196,6 @@ export const getLast7DaysStatus = (
   return result;
 };
 
-// Aggregate stats calculator for a habit
 export const calculateHabitStatistics = (
   habit: THabit,
   completionLogs: TCompletionLog[],

@@ -27,14 +27,32 @@ export const variantTextColors: Record<string, string> = {
 };
 
 export default StyleSheet.create({
+  gradientButtonWrapper: {
+    borderRadius: borderRadius.sm,
+    overflow: 'hidden',
+    shadowColor: colors.primary,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.25,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+  gradientContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.xl,
+    height: 50,
+    borderRadius: borderRadius.sm,
+  },
   button: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: spacing.md + 2,
+    paddingVertical: spacing.md,
     paddingHorizontal: spacing.xl,
-    borderRadius: borderRadius.md,
-    minHeight: 48,
+    borderRadius: borderRadius.sm,
+    height: 50,
   },
   disabled: {
     opacity: 0.5,

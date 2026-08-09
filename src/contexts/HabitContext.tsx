@@ -17,6 +17,7 @@ export interface THabitContextType {
   toggleMarkAsDone: (habitId: string, dateStr?: string) => Promise<void>;
   getHabitById: (habitId: string) => THabit | undefined;
   isCompletedOnDate: (habitId: string, dateStr?: string) => boolean;
+  getCompletedCountOnDate: (habitId: string, dateStr?: string) => number;
 }
 
 const HabitContext = createContext<THabitContextType | undefined>(undefined);
@@ -87,6 +88,14 @@ export const HabitProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [habits, completionLogs]
   );
 
+  const getCompletedCountOnDate = useCallback(
+    (habitId: string, dateStr: string = formatDateToYYYYMMDD()): number => {
+      const log = completionLogs.find(l => l.habitId === habitId && l.date === dateStr);
+      return log ? log.count : 0;
+    },
+    [completionLogs]
+  );
+
   const toggleMarkAsDone = async (
     habitId: string,
     dateStr: string = formatDateToYYYYMMDD()
@@ -98,7 +107,7 @@ export const HabitProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     const todayStr = formatDateToYYYYMMDD();
 
-    // The user can also un-mark it for the current day only (past days cannot be modified)
+    // can also un-mark it for the current day (past days cannot be modified)
     if (dateStr < todayStr) {
       return;
     }
@@ -124,15 +133,14 @@ export const HabitProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         };
       }
     } else {
-      // Create new completion entry with date
-      const newLog: TCompletionLog = {
+      // First completion for this date
+      updatedLogs.push({
         id: generateUUID(),
         habitId,
         date: dateStr,
         count: 1,
         updatedAt: new Date().toISOString(),
-      };
-      updatedLogs.push(newLog);
+      });
     }
 
     setCompletionLogs(updatedLogs);
@@ -158,6 +166,7 @@ export const HabitProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         toggleMarkAsDone,
         getHabitById,
         isCompletedOnDate,
+        getCompletedCountOnDate,
       }}
     >
       {children}
@@ -168,7 +177,7 @@ export const HabitProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 export const useHabits = (): THabitContextType => {
   const context = useContext(HabitContext);
   if (!context) {
-    throw new Error('useHabits must be used within HabitProvider');
+    throw new Error('useHabits must be used within a HabitProvider');
   }
   return context;
 };

@@ -2,8 +2,8 @@ import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { TAuthStackParamList } from '../types/navigation';
 import { Routes } from '../constants/routes';
-import { RegistrationScreen } from '../screens/RegistrationScreen';
-import { LoginScreen } from '../screens/LoginScreen';
+import { LoginScreen } from '../screens/auth/login';
+import { RegistrationScreen } from '../screens/auth/registration';
 
 const Stack = createNativeStackNavigator<TAuthStackParamList>();
 

@@ -10,10 +10,13 @@ export default StyleSheet.create({
     paddingHorizontal: spacing.xl,
   },
   iconContainer: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    backgroundColor: colors.primaryLight,
+    alignItems: 'center',
+    justifyContent: 'center',
     marginBottom: spacing.lg,
-    padding: spacing.lg,
-    backgroundColor: colors.inputBackground,
-    borderRadius: 999,
   },
   title: {
     textAlign: 'center',

@@ -13,6 +13,7 @@ export interface TCustomButtonProps extends TouchableOpacityProps {
   loading?: boolean;
   icon?: React.ReactNode;
   iconPosition?: 'left' | 'right';
+  textColor?: string;
 }
 
 export const CustomButton: React.FC<TCustomButtonProps> = memo(({
@@ -21,12 +22,13 @@ export const CustomButton: React.FC<TCustomButtonProps> = memo(({
   loading = false,
   icon,
   iconPosition = 'left',
+  textColor,
   disabled,
   style,
   ...props
 }) => {
   const containerVariantStyle = variantStyles[variant] || variantStyles.primary;
-  const textColor = variantTextColors[variant] || variantTextColors.primary;
+  const resolvedTextColor = textColor || variantTextColors[variant] || variantTextColors.primary;
 
   return (
     <TouchableOpacity
@@ -41,13 +43,13 @@ export const CustomButton: React.FC<TCustomButtonProps> = memo(({
       {...props}
     >
       {loading ? (
-        <ActivityIndicator color={textColor} size="small" />
+        <ActivityIndicator color={resolvedTextColor} size="small" />
       ) : (
         <>
           {icon && iconPosition === 'left' && <>{icon}</>}
           <CustomText
             variant="bold"
-            color={textColor}
+            color={resolvedTextColor}
             style={
               icon
                 ? iconPosition === 'left'

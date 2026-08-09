@@ -4,12 +4,16 @@ import { borderRadius, spacing } from '../../constants/spacing';
 
 export default StyleSheet.create({
   chip: {
-    paddingVertical: spacing.sm,
-    paddingHorizontal: spacing.lg,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: spacing.xs + 2,
+    paddingHorizontal: spacing.md + 6,
     borderRadius: borderRadius.round,
     marginRight: spacing.sm,
     marginBottom: spacing.xs,
     borderWidth: 1,
+    minHeight: 34,
   },
   selectedChip: {
     backgroundColor: colors.primary,
@@ -21,5 +25,6 @@ export default StyleSheet.create({
   },
   label: {
     fontSize: 13,
+    textAlign: 'center',
   },
 });

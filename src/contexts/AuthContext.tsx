@@ -30,7 +30,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [user, setUser] = useState<TUser | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
-  // Initial session boot check
+  // Initial session check
   useEffect(() => {
     const checkSession = async () => {
       try {

@@ -1,21 +1,23 @@
 import { StyleSheet } from 'react-native';
 import { colors } from '../../constants/colors';
-import { spacing } from '../../constants/spacing';
+import { borderRadius, spacing } from '../../constants/spacing';
 
 export default StyleSheet.create({
   toastCard: {
     width: '92%',
     backgroundColor: colors.white,
-    borderRadius: 8,
-    shadowColor: colors.black,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 12,
-    elevation: 6,
+    borderRadius: borderRadius.sm,
     paddingVertical: 14,
     paddingHorizontal: 16,
     position: 'relative',
     overflow: 'hidden',
+    borderWidth: 0.7,
+    borderColor: colors.border,
+    shadowColor: colors.black,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    elevation: 4,
   },
   accentBar: {
     position: 'absolute',
@@ -37,12 +39,12 @@ export default StyleSheet.create({
     flex: 1,
   },
   titleText: {
-    fontSize: 16,
+    fontSize: 15,
     lineHeight: 22,
-    marginBottom: 4,
+    marginBottom: 2,
   },
   messageText: {
-    fontSize: 14,
+    fontSize: 13,
     lineHeight: 20,
   },
   closeBtn: {

@@ -29,6 +29,7 @@ export const Chip: React.FC<TChipProps> = ({
         variant="bold"
         color={selected ? colors.white : colors.textSecondary}
         style={styles.label}
+        numberOfLines={1}
       >
         {label}
       </CustomText>

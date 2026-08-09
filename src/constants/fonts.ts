@@ -1,11 +1,22 @@
 export const fontFamily = {
-  RalewayExtraLight: 'Raleway-ExtraLight',
-  RalewayLight: 'Raleway-Light',
-  RalewayRegular: 'Raleway-Regular',
-  RalewayMedium: 'Raleway-Medium',
-  RalewaySemiBold: 'Raleway-SemiBold',
-  RalewayBold: 'Raleway-Bold',
-  RalewayExtraBold: 'Raleway-ExtraBold',
+  // BeVietnamPro font family matching webanix_hrms_app & native-architecture
+  RalewayExtraLight: 'BeVietnamPro-ExtraLight',
+  RalewayLight: 'BeVietnamPro-Light',
+  RalewayRegular: 'BeVietnamPro-Regular',
+  RalewayMedium: 'BeVietnamPro-Medium',
+  RalewaySemiBold: 'BeVietnamPro-SemiBold',
+  RalewayBold: 'BeVietnamPro-Bold',
+  RalewayExtraBold: 'BeVietnamPro-ExtraBold',
+
+  // Direct alias names
+  extraLight: 'BeVietnamPro-ExtraLight',
+  light: 'BeVietnamPro-Light',
+  regular: 'BeVietnamPro-Regular',
+  medium: 'BeVietnamPro-Medium',
+  semiBold: 'BeVietnamPro-SemiBold',
+  bold: 'BeVietnamPro-Bold',
+  extraBold: 'BeVietnamPro-ExtraBold',
+  italic: 'BeVietnamPro-Italic',
 };
 
 export const fontSize = {

@@ -15,11 +15,6 @@ export default StyleSheet.create({
     backgroundColor: colors.card,
     borderRadius: borderRadius.lg,
     padding: spacing.xl,
-    elevation: 10,
-    shadowColor: colors.black,
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.2,
-    shadowRadius: 16,
   },
   title: {
     marginBottom: spacing.xs,

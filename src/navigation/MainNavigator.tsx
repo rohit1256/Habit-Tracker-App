@@ -2,9 +2,9 @@ import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { TMainStackParamList } from '../types/navigation';
 import { Routes } from '../constants/routes';
-import { HabitListScreen } from '../screens/HabitListScreen';
-import { CreateEditHabitScreen } from '../screens/CreateEditHabitScreen';
-import { HabitDetailScreen } from '../screens/HabitDetailScreen';
+import { HabitListScreen } from '../screens/main/habitList';
+import { CreateEditHabitScreen } from '../screens/main/createEditHabit';
+import { HabitDetailScreen } from '../screens/main/habitDetail';
 
 const Stack = createNativeStackNavigator<TMainStackParamList>();
 
